@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kinde + Next.js Auth Demo
 
-## Getting Started
+A minimal Next.js (App Router) starter showing how to add authentication with [Kinde](https://kinde.com) in a few minutes.
 
-First, run the development server:
+## What it shows
+- Sign up / sign in / sign out with Kinde (email + Google)
+- A protected `/dashboard` route that redirects signed-out users to login
+- Reading the signed-in user's profile on the server with `getKindeServerSession()`
+- Tailwind CSS styling
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Tech
+Next.js 16 · TypeScript · Tailwind CSS · `@kinde-oss/kinde-auth-nextjs`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run it locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Create a **Back-end web** application in your Kinde dashboard and add:
+   - Allowed callback URL: `http://localhost:3000/api/auth/kinde_callback`
+   - Allowed logout redirect URL: `http://localhost:3000`
+2. Clone and install:
+   ```bash
+   git clone https://github.com/sumithbagalkot/kinde-nextjs-demo.git
+   cd kinde-nextjs-demo
+   npm install
+   ```
+3. Create `.env.local`:
+4. `npm run dev` and open http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Key files
+- `app/api/auth/[kindeAuth]/route.ts` – one line that wires up all Kinde auth endpoints
+- `app/page.tsx` – home page with login / register / logout links
+- `app/dashboard/page.tsx` – protected page reading the user session
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Next ideas
+- Feature-flagged beta banner with `getBooleanFlag`
+- Roles & permissions to gate admin pages
+- Organizations for B2B multi-tenancy
