@@ -18,7 +18,7 @@ Next.js 16 · TypeScript · Tailwind CSS · `@kinde-oss/kinde-auth-nextjs`
    - Allowed logout redirect URL: `http://localhost:3000`
 2. Clone and install:
    ```bash
-   git clone https://github.com/sumithbagalkot/kinde-nextjs-demo.git
+   git clone https://github.com/sumithcrypto/kinde-nextjs-demo.git
    cd kinde-nextjs-demo
    npm install
    ```
